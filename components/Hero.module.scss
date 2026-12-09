@@ -27,6 +27,28 @@
   }
 }
 
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.book {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+}
+
 .langs {
   display: flex;
   gap: 2px;
@@ -161,6 +183,25 @@
 @keyframes rise {
   from {
     transform: translateY(105%);
+  }
+}
+
+@media (max-width: 480px) {
+  .book {
+    font-size: 14px;
+    padding: 7px 12px;
+  }
+
+  .tools {
+    gap: 4px;
+  }
+
+  .langs button {
+    padding: 6px 7px;
+  }
+
+  .mark {
+    font-size: 21px;
   }
 }
 

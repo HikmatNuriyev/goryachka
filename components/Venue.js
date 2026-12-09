@@ -1,6 +1,8 @@
 "use client";
 
 import { useLang } from "./LangProvider";
+import { openBooking } from "./Booking";
+import { actions } from "@/data/actions";
 import styles from "./Venue.module.scss";
 
 export default function Venue({ venue, flip }) {
@@ -42,9 +44,10 @@ export default function Venue({ venue, flip }) {
                 </div>
               </dl>
               <div className={styles.actions}>
-                <a href={`tel:${b.phone}`} className={styles.primary}>
-                  {t.call}
-                </a>
+                <button type="button" className={styles.primary} onClick={() => openBooking(venue.id)}>
+                  {actions[lang].bookCta}
+                </button>
+                <a href={`tel:${b.phone}`}>{t.call}</a>
                 <a href={b.menu} target="_blank" rel="noopener noreferrer">
                   {t.menu}
                 </a>

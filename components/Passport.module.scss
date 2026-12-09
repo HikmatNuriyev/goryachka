@@ -1,0 +1,103 @@
+.passport {
+  background: var(--red);
+  padding-block: clamp(56px, 8vw, 112px);
+  border-bottom: 2px solid var(--ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 1;
+  padding-top: 0.1em;
+  margin-bottom: 20px;
+}
+
+.lead {
+  font-size: 18px;
+  max-width: 40ch;
+  margin-bottom: 20px;
+}
+
+.count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.stamps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 24px);
+  background: var(--paper);
+  border-radius: 8px;
+  padding: clamp(16px, 3vw, 36px);
+
+  li {
+    grid-column: span 2;
+  }
+
+  li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+
+.stamp {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed var(--stone);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s, background 0.2s;
+
+  span {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(15px, 1.8vw, 24px);
+    line-height: 1;
+    color: var(--stone);
+    padding: 0 8px;
+    text-align: center;
+    transition: color 0.2s;
+  }
+
+  &:hover {
+    border-color: var(--ink);
+  }
+}
+
+.on {
+  border: 4px double var(--red);
+  background: rgba(210, 38, 48, 0.08);
+  animation: stamp 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  transform: rotate(var(--r));
+
+  span {
+    color: var(--red);
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform: rotate(var(--r)) scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

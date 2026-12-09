@@ -96,7 +96,8 @@
   flex-wrap: wrap;
   gap: 8px;
 
-  a {
+  a,
+  button {
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 17px;

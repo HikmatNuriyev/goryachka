@@ -4,6 +4,7 @@ import { useState } from "react";
 import { venues } from "@/data/venues";
 import { langs } from "@/data/i18n";
 import { useLang } from "./LangProvider";
+import { actions } from "@/data/actions";
 import styles from "./Hero.module.scss";
 
 export default function Hero() {
@@ -16,12 +17,17 @@ export default function Hero() {
         <a href="#" className={styles.mark} aria-label="Goryachka & Co.">
           Goryachka <span>&amp; Co.</span>
         </a>
-        <div className={styles.langs} role="group" aria-label="Language">
-          {langs.map((l) => (
-            <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={lang === l ? styles.on : ""}>
-              {l}
-            </button>
-          ))}
+        <div className={styles.tools}>
+          <a href="#booking" className={styles.book}>
+            {actions[lang].bookCta}
+          </a>
+          <div className={styles.langs} role="group" aria-label="Language">
+            {langs.map((l) => (
+              <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={lang === l ? styles.on : ""}>
+                {l}
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 
@@ -45,9 +51,7 @@ export default function Hero() {
                     <span className={styles.meta}>
                       <span>{vt.kind}</span>
                       <span>{vt.area}</span>
-                      <span>
-                        {v.closes ? `${v.opens}–${v.closes}` : `${t.from} ${v.opens}`}
-                      </span>
+                      <span>{v.closes ? `${v.opens}–${v.closes}` : `${t.from} ${v.opens}`}</span>
                     </span>
                     <img className={styles.thumb} src={`/images/${v.photos[0]}.jpg`} alt="" loading="lazy" />
                   </a>

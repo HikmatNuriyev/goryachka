@@ -45,6 +45,29 @@ const findings = [
   },
 ];
 
+const ideas = [
+  {
+    title: "Korporativ və ad günü sorğuları",
+    text: "Tarix, adam sayı və məkanı seçən forma, sorğu birbaşa WhatsApp-a düşür. Dekabrda bir banket sorğusu saytın xərcini çıxara bilər.",
+  },
+  {
+    title: "Onlayn masa bronu",
+    text: "Qonaq Instagram-da yazışmadan masa bron edir: məkan, tarix, saat, adam sayı. Menecer cavabı elə WhatsApp-da verir, əlavə proqram lazım deyil.",
+  },
+  {
+    title: "Goryachka pasportu",
+    text: "Beş məkan üçün bir loyallıq kartı: hər məkanda QR ilə möhür, beşini toplayana hədiyyə. Süzməlinin qonağını Jiguliyə, Myaso-ya, Barfly-a aparır.",
+  },
+  {
+    title: "Masada QR ilə Google rəyi",
+    text: "Razı qalan qonaq Google rəy səhifəsinə yönləndirilir, narazı qalanın rəyi isə birbaşa rəhbərliyə gedir. Rəylər artdıqca xəritədə və axtarışda daha yuxarı çıxırsınız.",
+  },
+  {
+    title: "Aylıq hesabat",
+    text: "Hər ay saytdan neçə zəng, bron və tədbir sorğusu gəldiyini rəqəmlərlə göndərirəm.",
+  },
+];
+
 export default function Audit() {
   return (
     <div className={styles.page}>
@@ -70,7 +93,7 @@ export default function Audit() {
         </ul>
         <p>
           Əsas məsələ başqa yerdədir: sayt qonağın “bu axşam hara gedim, harada yerləşir, neçədə açılır” sualına cavab
-          vermir və Google-da məkan adları ilə axtarışda görünmür. Aşağıda dörd konkret məqam və həll yolu var.
+          vermir və Google-da məkan adları ilə axtarışda görünmür. Aşağıda dörd konkret məqam, həll yolu və sayta əlavə edilə biləcək satış imkanları var.
         </p>
       </section>
 
@@ -98,11 +121,23 @@ export default function Audit() {
         ))}
       </ol>
 
+      <section className={styles.ideas}>
+        <h2>Problemlərdən əlavə: sayt sizə qonaq gətirə bilər</h2>
+        <ul>
+          {ideas.map((i) => (
+            <li key={i.title}>
+              <h3>{i.title}</h3>
+              <p>{i.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className={styles.demo}>
         <h2>Necə görünə bilər</h2>
         <p>
-          Bu məqamları nəzərə alaraq ana səhifənin nümunəsini hazırladım: beş məkan bir ekranda, hər birində ünvan, zəng,
-          iş saatı, menyu və xəritə, üç dildə. Şəkillər və mətnlər sizin saytınızdandır.
+          Ana səhifənin işləyən nümunəsini hazırladım: beş məkan bir ekranda, ünvan, zəng, iş saatı, menyu və xəritə, üç
+          dildə. Bron və korporativ formaları da işləyir, sınaya bilərsiniz. Şəkillər və mətnlər sizin saytınızdandır.
         </p>
         <a href="/" className={styles.cta}>
           Nümunəyə bax
@@ -110,7 +145,10 @@ export default function Audit() {
       </section>
 
       <footer className={styles.foot}>
-        <p>Hikmət Nuriyev, frontend developer</p>
+        <p>Hikmət Nuriyev, veb developer</p>
+        <p>
+          Telefon və WhatsApp: <a href="tel:+994515597989">051 559 79 89</a>
+        </p>
         <p>
           Hazırladığım saytlar:{" "}
           <a href="https://nyusfera.com" target="_blank" rel="noopener noreferrer">

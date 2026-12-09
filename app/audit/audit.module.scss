@@ -126,6 +126,46 @@
   }
 }
 
+.ideas {
+  border-top: 2px solid var(--ink);
+  padding-block: 28px 12px;
+
+  > h2 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(30px, 3.6vw, 42px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    max-width: 22ch;
+  }
+
+  ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  li {
+    background: #fff;
+    border-radius: 6px;
+    padding: 18px 20px;
+    border-top: 4px solid var(--red);
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 23px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+}
+
 .demo {
   background: var(--ink);
   color: var(--paper);
@@ -174,6 +214,10 @@
 }
 
 @media (max-width: 760px) {
+  .ideas ul {
+    grid-template-columns: 1fr;
+  }
+
   .scores {
     grid-template-columns: 1fr 1fr;
   }
